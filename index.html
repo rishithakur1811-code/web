@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vipul’s HiTech Gym – Hamirpur</title>
+<meta name="claude:search" content="Website for Vipul’s HiTech Gym in Pratap Nagar, Hamirpur, Himachal Pradesh. Shows live open or closed status, a barbell plate loader, services, a BMI calculator, member reviews and a trial-session form that opens WhatsApp. Dark gym look with a gold accent.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#141b29;--mute:#5a6578;--line:#d9dde5;--gold:#c98f00;--goldbg:#f5b700;--on-gold:#141b29;--hero:#141b29;--hero-ink:#f4f5f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#17202f;--ink:#eef1f6;--mute:#9aa6ba;--line:#2a3548;--gold:#f5b700;--hero:#0a0f18}}
+:root[data-theme="dark"]{--bg:#0f1520;--card:#17202f;--ink:#eef1f6;--mute:#9aa6ba;--line:#2a3548;--gold:#f5b700;--hero:#0a0f18}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Work Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--goldbg);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:var(--hero);color:var(--hero-ink);border-bottom:2px solid var(--goldbg)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.logo{font-family:Anton,sans-serif;font-size:20px;text-decoration:none;margin-right:auto;letter-spacing:.5px}
+.logo b{color:var(--goldbg);font-weight:400}
+nav a.l{text-decoration:none;font-size:14px;opacity:.85}
+nav a.l:hover{opacity:1;color:var(--goldbg)}
+.btn{display:inline-block;background:var(--goldbg);color:var(--on-gold);font-weight:700;border:0;border-radius:4px;padding:12px 22px;text-decoration:none;cursor:pointer;font:700 15px "Work Sans",sans-serif}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+@media(max-width:720px){nav a.l{display:none}}
+.hero{background:var(--hero);color:var(--hero-ink);padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(46px,8vw,92px)}
+.hero h1 span{color:var(--goldbg)}
+.hero p{max-width:46ch;opacity:.85;margin:18px 0 24px}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;font-size:14px;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#888}
+.dot.open{background:#3ddc84}.dot.closed{background:#ff6b5e}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats div{font-size:13px;opacity:.8}
+.stats b{display:block;font:400 34px Anton,sans-serif;color:var(--goldbg);opacity:1}
+/* plate loader */
+.rig{background:#ffffff0d;border:1px solid #ffffff22;border-radius:8px;padding:22px}
+.bar{display:flex;align-items:center;justify-content:center;height:190px;position:relative;max-width:340px;margin:0 auto;border-bottom:3px solid #ffffff2a}
+.bar::before{content:"";position:absolute;left:0;right:0;top:50%;margin-top:-5px;height:10px;background:linear-gradient(#e3e7ee,#7d8799);border-radius:5px}
+.bar::after{content:"";position:absolute;left:50%;top:50%;width:84px;height:16px;margin:-8px 0 0 -42px;background:repeating-linear-gradient(90deg,#3d4657 0 2px,#98a2b5 2px 4px);border-radius:3px}
+.side{display:flex;align-items:center;gap:3px;position:relative;width:50%;height:100%}
+.side.l{flex-direction:row-reverse;padding-right:48px}
+.side.r{padding-left:48px}
+.plate{border-radius:3px;width:12px;flex:none;box-shadow:inset -3px 0 0 #00000030;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scaleY(.2);opacity:0}}
+.p20{height:180px;background:#e5483d}.p10{height:140px;background:#3a7bd5}.p5{height:104px;background:#f5b700}.p2{height:72px;background:#2fb67c}
+.load{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;gap:10px;flex-wrap:wrap}
+.load output{font:400 44px Anton,sans-serif;color:var(--goldbg)}
+.load small{opacity:.75;font-size:14px}
+.pb{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pb button{flex:1;min-width:60px;padding:10px;border-radius:4px;border:2px solid #ffffff44;background:transparent;color:var(--hero-ink);font:700 14px "Work Sans",sans-serif;cursor:pointer}
+.pb button:hover{border-color:var(--goldbg)}
+.pb .u{flex:0 0 auto}
+.pb button[data-w="20"]{border-color:#e5483d}.pb button[data-w="10"]{border-color:#3a7bd5}.pb button[data-w="5"]{border-color:#f5b700}.pb button[data-w="2"]{border-color:#2fb67c}
+.pb button.u{border-color:#ffffff33;font-weight:500;opacity:.85}
+section{padding:64px 0}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:56ch;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--goldbg);padding:20px;border-radius:4px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.svc h3{font-size:24px;margin-bottom:8px}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.svc .more{display:none;margin-top:10px;font-size:14px;color:var(--ink)}
+.svc[aria-expanded="true"] .more{display:block}
+.svc[aria-expanded="true"]{border-left-color:var(--gold);background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.res{margin-top:16px;padding:14px;border-radius:4px;background:var(--bg);border:1px dashed var(--line);min-height:56px}
+.res b{font:400 36px Anton,sans-serif;color:var(--gold);margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+tr.today{background:var(--bg);font-weight:700}
+tr.today td:first-child{border-left:4px solid var(--goldbg)}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px;min-height:150px}
+.rev q{font:400 24px/1.3 Anton,sans-serif;display:block;quotes:"“" "”"}
+.tabs{display:flex;gap:8px;margin-top:14px}
+.tabs button{width:34px;height:8px;padding:0;border:0;border-radius:4px;background:var(--line);cursor:pointer}
+.tabs button[aria-current="true"]{background:var(--goldbg);width:56px}
+.home{background:var(--hero);color:var(--hero-ink);border-radius:6px;padding:34px}
+.home ul{padding-left:20px;margin:14px 0 22px}
+footer{background:var(--hero);color:var(--hero-ink);padding:40px 0;font-size:14px}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+.tt{background:none;border:1px solid #ffffff44;color:inherit;border-radius:4px;padding:6px 10px;cursor:pointer;font-size:13px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plate{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top">VIPUL’S <b>HITECH</b> GYM</a>
+<a class="l" href="#train">Training</a><a class="l" href="#tools">BMI</a><a class="l" href="#hours">Hours</a><a class="l" href="#reviews">Reviews</a>
+<a class="btn" href="#join">Free trial</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<div class="status"><span class="dot" id="dot"></span><span id="stat">Checking hours…</span></div>
+<h1>Strength built in <span>Hamirpur</span> since 1990.</h1>
+<p>Modern machines, a cardio floor, a strength section and a yoga studio, with trainers who know your name. Pratap Nagar, Hamirpur.</p>
+<a class="btn" href="#join">Book a free trial</a>
+<a class="btn ghost" href="tel:+919418147160" style="margin-left:8px">Call 094181 47160</a>
+<div class="stats"><div><b>4.8</b>from 314 Google reviews</div><div><b>35+</b>years in the community</div><div><b>2</b>sessions a day, Mon–Sat</div></div>
+</div>
+<div class="rig" aria-label="Plate loader">
+<div class="bar" id="bar"><div class="side l" id="sl"></div><div class="side r" id="sr"></div></div>
+<div class="load"><output id="kg" aria-live="polite">20 kg</output><small id="msg">Empty bar. Add plates to see what you can lift.</small></div>
+<div class="pb">
+<button data-w="20">+20</button><button data-w="10">+10</button><button data-w="5">+5</button><button data-w="2">+2</button>
+<button class="u" id="undo">Remove plate</button><button class="u" id="clr">Clear</button>
+</div>
+</div>
+</div></header>
+
+<section id="train"><div class="wrap">
+<h2>What you get under one roof</h2>
+<p class="lead">Fat loss, muscle gain or athletic performance. Tap a card to see more.</p>
+<div class="grid" id="svcs"></div>
+</div></section>
+
+<section id="home" style="padding-top:0"><div class="wrap"><div class="home">
+<h2>Home fitness for your parents</h2>
+<p style="max-width:60ch;opacity:.85">Safe, guided personal training in your parents’ or grandparents’ living room, so staying active never means a crowded gym.</p>
+<ul><li>Personal training at home</li><li>Low-impact, joint-friendly workouts</li><li>Heart health, balance and mobility</li><li>Age-appropriate yoga for stress and anxiety relief</li><li>Certified trainers</li></ul>
+<a class="btn" id="homeBook" href="#join">Book home slots</a>
+</div></div></section>
+
+<section id="tools" style="padding-top:0"><div class="wrap two">
+<div class="panel">
+<h2 style="font-size:36px">BMI check</h2>
+<p class="lead" style="margin-bottom:6px">A starting point for the conversation with your trainer, not a diagnosis.</p>
+<label for="h">Height (cm)</label><input id="h" type="number" min="100" max="230" placeholder="170">
+<label for="w">Weight (kg)</label><input id="w" type="number" min="25" max="250" placeholder="70">
+<div class="res" id="bmi">Enter your height and weight.</div>
+</div>
+<div class="panel" id="join">
+<h2 style="font-size:36px">Book a free trial</h2>
+<p class="lead" style="margin-bottom:6px">This opens WhatsApp with your details filled in.</p>
+<label for="n">Your name</label><input id="n" autocomplete="name">
+<label for="g">Your goal</label>
+<select id="g"><option>Lose fat</option><option>Build muscle</option><option>Improve athletic performance</option><option>Yoga and flexibility</option><option>Home training for parents</option></select>
+<label for="t">Preferred time</label>
+<select id="t"><option>Morning (5–11:30 AM)</option><option>Evening (3:30–9:30 PM)</option></select>
+<p style="margin:16px 0 0"><button class="btn" id="send" type="button">Send on WhatsApp</button></p>
+<p id="err" style="color:#d33;margin:8px 0 0;font-size:14px" role="alert"></p>
+</div>
+</div></section>
+
+<section id="hours" style="padding-top:0"><div class="wrap two">
+<div class="panel"><h2 style="font-size:36px">Opening hours</h2>
+<table id="tbl" style="margin-top:12px"></table>
+<p style="color:var(--mute);font-size:13px">Hours may differ on holidays. Call to confirm.</p></div>
+<div class="panel"><h2 style="font-size:36px">Find us</h2>
+<p>Pratap Nagar, Hamirpur,<br>Himachal Pradesh 177001</p>
+<p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Vipul%27s+HiTech+GYM+Pratap+Nagar+Hamirpur+Himachal+Pradesh">Get directions</a></p>
+<p><a href="tel:+919418147160">094181 47160</a><br><a target="_blank" rel="noopener" href="https://www.instagram.com/vipuls_hitech_gym">Instagram: @vipuls_hitech_gym</a></p>
+<p style="color:var(--mute);font-size:14px">Most members spend 20 minutes to 1.5 hours per visit.</p></div>
+</div></section>
+
+<section id="reviews" style="padding-top:0"><div class="wrap">
+<h2>What members say</h2>
+<div class="rev" id="rev" aria-live="polite"></div>
+<div class="tabs" id="rt"></div>
+</div></section>
+
+<footer><div class="wrap">
+<div>© Vipul’s HiTech Gym, Hamirpur<br>Closed Sundays</div>
+<button class="tt" id="theme" type="button">Switch light/dark</button>
+</div></footer>
+
+<script>
+(function(){
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var SLOTS=[[300,690],[930,1290]];
+function fmt(m){var h=Math.floor(m/60),mm=m%60,s=h>=12?"PM":"AM";h=h%12||12;return h+(mm?":"+("0"+mm).slice(-2):"")+" "+s}
+function ist(){var p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kolkata",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return{d:DAYS.indexOf(o.weekday),m:(+o.hour%24)*60+ +o.minute}}
+function status(){var n=ist(),dot=document.getElementById("dot"),s=document.getElementById("stat");
+if(n.d===0){dot.className="dot closed";s.textContent="Closed today (Sunday). Opens Monday at 5 AM";return}
+for(var i=0;i<2;i++){if(n.m>=SLOTS[i][0]&&n.m<SLOTS[i][1]){dot.className="dot open";s.textContent="Open now, until "+fmt(SLOTS[i][1]);return}}
+dot.className="dot closed";
+if(n.m<SLOTS[0][0]){s.textContent="Closed now. Opens at "+fmt(SLOTS[0][0])}
+else if(n.m<SLOTS[1][0]){s.textContent="Closed now. Reopens at "+fmt(SLOTS[1][0])}
+else{s.textContent="Closed for today. Opens "+(n.d===6?"Monday":"tomorrow")+" at 5 AM"}}
+status();setInterval(status,60000);
+var t=document.getElementById("tbl"),nd=ist().d;
+DAYS.slice(1).concat(DAYS[0]).forEach(function(d){var i=DAYS.indexOf(d),tr=document.createElement("tr");if(i===nd)tr.className="today";
+tr.innerHTML="<td>"+d+"</td><td>"+(i===0?"Closed":"5–11:30 AM, 3:30–9:30 PM")+"</td>";t.appendChild(tr)});
+
+// plate loader
+var plates=[],bar=20;
+function drawSide(el){el.innerHTML="";plates.forEach(function(w){var d=document.createElement("div");d.className="plate p"+w;el.appendChild(d)})}
+function upd(){drawSide(document.getElementById("sl"));drawSide(document.getElementById("sr"));
+var tot=bar+plates.reduce(function(a,b){return a+b},0)*2;document.getElementById("kg").textContent=tot+" kg";
+var m=tot<=20?"Empty bar. Add plates to see what you can lift.":tot<60?"Good warm-up weight.":tot<100?"Solid working set. Keep your form tight.":tot<140?"Heavy. Ask a trainer to spot you.":"Competition territory. Train up to it with us.";
+document.getElementById("msg").textContent=m}
+document.querySelectorAll(".pb button[data-w]").forEach(function(b){b.onclick=function(){if(plates.length<6){plates.push(+b.dataset.w);plates.sort(function(a,b){return b-a});upd()}else{document.getElementById("msg").textContent="Sleeve is full. Six plates per side is the limit here."}}});
+document.getElementById("undo").onclick=function(){plates.pop();upd()};
+document.getElementById("clr").onclick=function(){plates=[];upd()};
+upd();
+
+// services
+var S=[["Cardio floor","Treadmills, cyclers and more for fat loss and stamina.","Warm up, burn fat or build endurance. Staff will set a plan that fits your fitness level."],
+["Strength section","Free weights and machines for building muscle.","Progress safely with trainers who coach when to add weight and how to keep control of every rep."],
+["Yoga studio","A calm space for mobility, balance and stress relief.","Suited to beginners and to athletes who need recovery and flexibility."],
+["Personal training","One-to-one coaching built around your goal.","Fat loss, muscle gain or athletic performance. Your trainer tracks your progress."]];
+var g=document.getElementById("svcs");
+S.forEach(function(s){var b=document.createElement("button");b.className="svc";b.setAttribute("aria-expanded","false");
+b.innerHTML="<h3>"+s[0]+"</h3><p>"+s[1]+"</p><div class=\"more\">"+s[2]+"</div>";
+b.onclick=function(){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")==="true"?"false":"true")};g.appendChild(b)});
+
+// BMI
+function bmi(){var h=+document.getElementById("h").value/100,w=+document.getElementById("w").value,r=document.getElementById("bmi");
+if(!h||!w){r.textContent="Enter your height and weight.";return}
+var v=w/(h*h),c=v<18.5?"Underweight range":v<25?"Healthy range":v<30?"Overweight range":"Obese range";
+var tip=v<18.5?"A strength plan with enough food can help you build mass.":v<25?"Focus on strength and consistency.":"A mix of cardio and strength works well. Your trainer can plan it.";
+r.innerHTML="<b>"+v.toFixed(1)+"</b>"+c+"<br><span style=\"color:var(--mute);font-size:14px\">"+tip+"</span>"}
+document.getElementById("h").oninput=bmi;document.getElementById("w").oninput=bmi;
+
+// reviews
+var R=["Great trainers, hygienic place, latest machines, lovely people and what not.","Very helpful trainer, motivating atmosphere and enthusiastic crowd.","Great place to workout. The staff is very cooperative."],ri=0,rv=document.getElementById("rev"),rt=document.getElementById("rt");
+function showR(i){ri=i;rv.innerHTML="<q>"+R[i]+"</q><p style=\"color:var(--mute);margin:14px 0 0\">Google review, 4.8 stars overall</p>";
+[].forEach.call(rt.children,function(b,j){b.setAttribute("aria-current",j===i)})}
+R.forEach(function(_,i){var b=document.createElement("button");b.setAttribute("aria-label","Review "+(i+1));b.onclick=function(){showR(i)};rt.appendChild(b)});
+showR(0);setInterval(function(){showR((ri+1)%R.length)},7000);
+
+// whatsapp
+document.getElementById("homeBook").onclick=function(){document.getElementById("g").value="Home training for parents"};
+document.getElementById("send").onclick=function(){var n=document.getElementById("n").value.trim(),e=document.getElementById("err");
+if(!n){e.textContent="Enter your name so the trainer knows who to reply to.";return}e.textContent="";
+var m="Hi, I’m "+n+". I’d like a free trial. Goal: "+document.getElementById("g").value+". Preferred time: "+document.getElementById("t").value+".";
+window.open("https://wa.me/919418147160?text="+encodeURIComponent(m),"_blank","noopener")};
+
+// theme
+document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+})();
+</script>
+</body>
+</html>
